@@ -1,10 +1,11 @@
-import Navbar from "../components/Home/Navbar";
-import Hero from "../components/Home/Hero";
-import Features from "../components/Home/Features";
-import HowItWorks from "../components/Home/HowItWorks";
-import Pricing from "../components/Home/Pricing";
 import CTA from "../components/Home/CTA";
+import Features from "../components/Home/Features";
 import Footer from "../components/Home/Footer";
+import Hero from "../components/Home/Hero";
+import HowItWorks from "../components/Home/HowItWorks";
+import Navbar from "../components/Home/Navbar";
+import Pricing from "../components/Home/Pricing";
+
 
 export default function Landing() {
     return (
