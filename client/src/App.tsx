@@ -1,11 +1,11 @@
-import { Home, Layout } from "lucide-react";
 import { Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Accounts from "./pages/Accounts";
 import AIComposer from "./pages/AIComposer";
 import Scheduler from "./pages/Scheduler";
-
+import Home from "./pages/Home";
+import Layout from "./components/Layout";
 
 export default function App() {
   return (

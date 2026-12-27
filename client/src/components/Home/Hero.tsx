@@ -1,113 +1,112 @@
 import { Link } from "react-router-dom";
-import { ArrowRightIcon, DotIcon } from "lucide-react";
+
+const queuePosts = [
+  {
+    post: "Three lessons from launch week",
+    channel: "LinkedIn",
+    publishes: "Today, 17:00",
+    status: "Scheduled",
+  },
+  {
+    post: "Carousel: five caption formulas",
+    channel: "Instagram",
+    publishes: "Tomorrow, 08:45",
+    status: "Scheduled",
+  },
+  {
+    post: "Dark mode is now live",
+    channel: "X",
+    publishes: "Tue, 12:00",
+    status: "Draft",
+  },
+  {
+    post: "Meet our first hire",
+    channel: "Facebook",
+    publishes: "Wed, 10:15",
+    status: "Scheduled",
+  },
+];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Subtle grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-size-[56px_56px] pointer-events-none" />
+    <section className="bg-white">
+      <div className="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-20">
+        {/* Hero Content */}
+        <div className="max-w-[600px]">
+          <h1 className="text-[38px] font-semibold leading-[1.13] tracking-[-0.045em] text-neutral-900 sm:text-[46px]">
+            Schedule your social posts
+            <br className="hidden sm:block" /> from one place.
+          </h1>
 
-      {/* Red soft glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[560px] bg-[radial-gradient(ellipse_at_center,rgba(239,68,68,0.08)_0%,transparent_70%)] pointer-events-none" />
+          <p className="mt-5 max-w-[430px] text-[14px] leading-[1.55] text-neutral-500 sm:text-[15px]">
+            Write a post, choose the channels and pick a time. Pubsora publishes
+            it for you.
+          </p>
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-12 text-left">
-   
+          {/* CTA Buttons */}
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <Link
+              to="/login"
+              className="inline-flex items-center justify-center rounded-md bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-neutral-700"
+            >
+              Start for free
+            </Link>
 
-        {/* Headline */}
-        <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl xl:text-8xl text-slate-900">
-          Plan the week once. Post all week.
-        </h1>
-
-        {/* Subheadline */}
-        <p className="mt-7 text-gray-500 max-w-2xl mx-auto">
-          Pubsora schedules your social posts, drafts captions with AI and
-          answers routine comments.
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
-            to="/login"
-            className="bg-red-500 text-white rounded-full font-medium hover:bg-red-600 hover:shadow-[0_8px_24px_rgba(239,68,68,0.35)] inline-flex items-center gap-2 text-[15px] px-8 py-3.5 w-full sm:w-auto justify-center transition-all"
-          >
-            Start for free <ArrowRightIcon className="size-4" />
-          </Link>
-          <a
-            href="#how-it-works"
-            className="bg-transparent text-[#333] border-[1.5px] border-black/10 rounded-full font-medium hover:bg-black/5 hover:border-black/20 inline-flex items-center gap-2 text-[15px] px-8 py-3.5 w-full sm:w-auto backdrop-blur justify-center transition-all"
-          >
-            See how it works
-          </a>
+            <a
+              href="#pricing"
+              className="inline-flex items-center justify-center rounded-md border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
+            >
+              View pricing
+            </a>
+          </div>
         </div>
 
-        <p className="mt-5 text-xs text-gray-400">
-          No credit card required · Free forever plan available
-        </p>
-      </div>
+        {/* Queue Preview */}
+        <div className="mt-5 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+          {/* Queue Header */}
+          <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+            <h2 className="text-[13px] font-semibold text-neutral-900">
+              Queue
+            </h2>
 
-      {/* Dashboard mockup */}
-      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 pb-0">
-        <div className="rounded-t-2xl overflow-hidden border border-gray-200 border-b-0">
-          {/* Browser chrome */}
-          <div
-            className="flex items-center gap-2 px-4 py-3"
-            style={{
-              background: "#f0f0f0",
-              borderBottom: "1px solid rgba(0,0,0,0.06)",
-            }}
-          >
-            <div className="w-3 h-3 rounded-full bg-red-400" />
-            <div className="w-3 h-3 rounded-full bg-amber-400" />
-            <div className="w-3 h-3 rounded-full bg-emerald-400" />
-            <div className="flex-1 mx-4 rounded-md h-5 max-w-xs bg-white/80" />
+            <span className="rounded-md bg-neutral-900 px-3.5 py-2 text-[12px] font-medium text-white">
+              New post
+            </span>
           </div>
 
-          {/* Mock content */}
-          <div className="p-6" style={{ background: "#f7f7f7" }}>
-            {/* Stat row */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-              {[
-                { val: "12", label: "Scheduled" },
-                { val: "48", label: "Published" },
-                { val: "4", label: "Accounts" },
-                { val: "3", label: "AI Rules" },
-              ].map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-xl p-4 bg-white"
-                  style={{ border: "1px solid rgba(0,0,0,0.06)" }}
-                >
-                  <div className="text-2xl font-bold text-gray-900 tabular-nums">
-                    {s.val}
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Activity list */}
-            <div
-              className="rounded-xl p-4 space-y-3 bg-white"
-              style={{ border: "1px solid rgba(0,0,0,0.06)" }}
-            >
-              <div className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest mb-3">
-                Recent Activity
+          {/* Queue Table */}
+          <div className="overflow-x-auto">
+            <div className="min-w-[620px]">
+              {/* Table Head */}
+              <div className="grid grid-cols-[minmax(0,1fr)_108px_124px_72px] items-center gap-3 border-b border-neutral-200 px-4 py-2.5 text-[11px] text-neutral-500">
+                <span>Post</span>
+                <span>Channel</span>
+                <span>Publishes</span>
+                <span>Status</span>
               </div>
-              {[
-                {
-                  text: "Post published to LinkedIn & Twitter",
-                  time: "2m ago",
-                },
-                { text: "AI replied to 3 comments", time: "15m ago" },
-                { text: "New post scheduled for tomorrow 9am", time: "1h ago" },
-              ].map((item) => (
-                <div key={item.text} className="flex items-center gap-3">
-                  <DotIcon className="size-5 text-gray-300" />
-                  <span className="text-sm text-gray-600 flex-1">
-                    {item.text}
+
+              {/* Table Rows */}
+              {queuePosts.map((item) => (
+                <div
+                  key={item.post}
+                  className="grid grid-cols-[minmax(0,1fr)_108px_124px_72px] items-center gap-3 border-b border-neutral-200 px-4 py-3 text-[12px] last:border-b-0"
+                >
+                  <span className="truncate font-medium text-neutral-800">
+                    {item.post}
                   </span>
-                  <span className="text-xs text-gray-300 shrink-0">
-                    {item.time}
+
+                  <span className="text-neutral-500">{item.channel}</span>
+
+                  <span className="text-neutral-500">{item.publishes}</span>
+
+                  <span
+                    className={
+                      item.status === "Scheduled"
+                        ? "text-blue-700"
+                        : "text-neutral-500"
+                    }
+                  >
+                    {item.status}
                   </span>
                 </div>
               ))}
