@@ -1,7 +1,7 @@
 import { useState } from "react";
-
 import { Outlet, useLocation } from "react-router-dom";
 import { MenuIcon } from "lucide-react";
+import Sidebar from "./Sidebar";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dashboard",
@@ -17,35 +17,58 @@ const Layout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-white">
       {/* Mobile Overlay */}
-      {isMobileMenuOpen && (
+      <div
+        className={`${
+          isMobileMenuOpen ? "fixed inset-0 z-50 bg-black/30" : "hidden"
+        } md:hidden`}
+        onClick={() => setIsMobileMenuOpen(false)}
+      >
         <div
-          className="fixed inset-0 bg-slate-900/50 z-40 md:hidden"
-          onClick={() => setIsMobileMenuOpen(false)}
+          className="h-full w-[260px] bg-[#f7f7f8] shadow-xl"
+          onClick={(event) => event.stopPropagation()}
         >
-          <Sidebar isOpen={isMobileMenuOpen} setIsOpen={setIsMobileMenuOpen} />
-
-          <div className="flex-1 flex flex-col overflow-hidden">
-            {/* Top Bar */}
-            <header className="h-16 bg-white border-b border-slate-200 flex items-center px-4 md:px-8 gap-4">
-              <button
-                className="md:hidden p-2 -ml-2 text-slate-500"
-                onClick={() => setIsMobileMenuOpen(true)}
-              >
-                <MenuIcon className="size-6" />
-              </button>
-              <div>
-                <h1 className="text-slate-900">{title}</h1>
-                <p>Automate your socials</p>
-              </div>
-            </header>
-            <main className="flex-1 overflow-auto p-4 sm:p-6 md:p-8 xl:p-12">
-              <Outlet />
-            </main>
-          </div>
+          <Sidebar isOpen={true} setIsOpen={setIsMobileMenuOpen} />
         </div>
-      )}
+      </div>
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden w-[247px] shrink-0 border-r border-neutral-200 bg-[#f7f7f8] md:block">
+        <Sidebar isOpen={true} setIsOpen={setIsMobileMenuOpen} />
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Top Navigation */}
+        <header className="flex h-20 shrink-0 items-center gap-4 border-b border-neutral-200 bg-white px-5 sm:px-7 lg:px-10">
+          {/* Mobile Menu */}
+          <button
+            className="-ml-2 rounded-md p-2 text-neutral-600 transition-colors hover:bg-neutral-100 md:hidden"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+          >
+            <MenuIcon className="size-5" />
+          </button>
+
+          {/* Page Title */}
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-[17px] font-semibold tracking-tight text-neutral-900 sm:text-lg">
+              {title}
+            </h1>
+          </div>
+
+          {/* New Post */}
+          <button className="shrink-0 rounded-md bg-neutral-900 px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-neutral-700">
+            New post
+          </button>
+        </header>
+
+        {/* Page Content */}
+        <main className="flex-1 overflow-auto bg-white p-5 sm:p-7 lg:p-10">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 };
