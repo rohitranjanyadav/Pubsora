@@ -1,7 +1,6 @@
 import {
   CalendarDaysIcon,
   LayoutDashboardIcon,
-  LogOutIcon,
   UsersIcon,
   Wand2Icon,
 } from "lucide-react";
@@ -31,21 +30,20 @@ const Sidebar = ({
   ];
 
   return (
-    <div className={`${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+    <div
+      className={`flex h-full min-h-screen flex-col bg-[#f7f7f8] transition-transform duration-200 ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       {/* Logo */}
-      <div className="p-6 pb-4">
-        <div>
-          <img src="/logo.svg" alt="logo" className="size-6" />
+      <div className="px-6 pb-4 pt-7">
+        <div className="text-[18px] font-semibold tracking-tight text-neutral-900">
+          Pubsora
         </div>
       </div>
 
-      {/* New Section Label */}
-      <div>
-        <span>Menu</span>
-      </div>
-
-      {/* NavLinks */}
-      <nav className="flex-1 px-3 space-y-1">
+      {/* Navigation */}
+      <nav className="flex-1 space-y-1 px-3 pt-1">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
 
@@ -55,35 +53,35 @@ const Sidebar = ({
               to={item.path}
               end={item.path === "/dashboard"}
               onClick={() => setIsOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded text-sm transition-all duration-150 border ${isActive ? "bg-red-50 text-red-600 border-red-100" : "text-slate-500 hover:bg-slate-50 border-transparent hover:text-slate-700"}`}
+              className={`flex items-center rounded-lg px-3 py-2.5 text-[14px] transition-colors ${
+                isActive
+                  ? "bg-[#e9e9eb] font-medium text-neutral-900"
+                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+              }`}
             >
-              <item.icon
-                className={`size-4.5 shrink-0 ${isActive ? "text-red-500" : "text-slate-500"}`}
-              />
               {item.name}
-              {isActive && (
-                <span className="ml-auto w-[5px] h-5 rounded-full bg-red-500" />
-              )}
             </NavLink>
           );
         })}
       </nav>
 
       {/* User Footer */}
-      <div className="p-4 border-t border-slate-100">
-        <div className=" flex items-center gap-3 p-2 rounded-xl">
-          <div className="size-8">
-            {user?.name?.charAt(0).toUpperCase() || "U"}
+      <div className="px-6 pb-6 pt-5">
+        <div className="min-w-0">
+          <div className="truncate text-[14px] font-medium text-neutral-900">
+            John Doe
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-sm truncate">{user?.name}</div>
-            <div className="text-sm truncate">{user?.email}</div>
+
+          <div className="mt-1 truncate text-[12px] text-neutral-500">
+            johndoe@example.com
           </div>
         </div>
 
-        <button onClick={logout}>
-          <LogOutIcon className="size-4 " />
-          Sign Out
+        <button
+          onClick={logout}
+          className="mt-2 text-[13px] text-neutral-500 transition-colors hover:text-neutral-900"
+        >
+          Sign out
         </button>
       </div>
     </div>
