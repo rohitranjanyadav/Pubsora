@@ -15,21 +15,47 @@ const PlatformPickerModal = ({
   onConnect,
 }: PlatformPickerModalProps) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-slate-100">
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-neutral-900/30 p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="platform-picker-title"
+        className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-xl border border-neutral-200 bg-white shadow-xl"
+        onClick={(event) => event.stopPropagation()}
+      >
+
         {/* Header */}
-        <div className="flex items-center justify-between px6 py-4 shadow">
-          <h3 className="text-slate-700">Choose a Platform</h3>
+        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
+
+          <div>
+            <h3
+              id="platform-picker-title"
+              className="text-[15px] font-semibold text-neutral-900"
+            >
+              Connect a platform
+            </h3>
+
+            <p className="mt-1 text-[12px] text-neutral-500">
+              Choose a social account to connect.
+            </p>
+          </div>
+
           <button
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
+            aria-label="Close platform picker"
+            className="rounded-md p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
           >
             <XIcon className="size-4" />
           </button>
+
         </div>
 
         {/* Platform List */}
-        <div className="p-6 flex flex-col gap-2">
+        <div className="flex flex-col gap-2 p-4 sm:p-5">
+
           {PLATFORMS.map((p) => {
             const isConnected = connectedIds.includes(p.id);
             const isConnecting = connecting === p.id;
@@ -37,41 +63,53 @@ const PlatformPickerModal = ({
             return (
               <button
                 key={p.id}
+                type="button"
                 disabled={isConnected || isConnecting}
                 onClick={() => onConnect(p.id)}
-                className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all ${isConnected ? "border-red-200 bg-red-50 cursor-default" : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100 cursor-pointer"} ${isConnecting && "opacity-50"}`}
+                className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors ${
+                  isConnected
+                    ? "cursor-default border-neutral-200 bg-neutral-50"
+                    : "border-neutral-200 bg-white hover:bg-neutral-50"
+                } ${isConnecting ? "cursor-wait opacity-60" : ""}`}
               >
-                {/* Icon */}
-                <div className="p-2">
-                  <p.icon
-                    className={`size-5 ${isConnected ? "text-red-600" : "text-slate-500"}`}
-                  />
+
+                {/* Platform Icon */}
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white">
+                  <p.icon className="size-5 text-neutral-700" />
                 </div>
-                {/* Label */}
-                <div className="flex-1 min-w-0">
-                  <div
-                    className={`text-sm ${isConnected ? "text-red-700" : "text-slate-800"}`}
-                  >
+
+                {/* Platform Details */}
+                <div className="min-w-0 flex-1">
+
+                  <p className="text-[13px] font-medium text-neutral-900">
                     {p.name}
-                  </div>
-                  <div className="text-xs text-slate-500 truncate">
-                    {isConnected ? "Already connected" : p.description}
-                  </div>
+                  </p>
+
+                  <p className="mt-0.5 truncate text-[12px] text-neutral-500">
+                    {isConnected
+                      ? "Already connected"
+                      : p.description}
+                  </p>
+
                 </div>
 
                 {/* Status */}
                 {isConnected && (
-                  <CheckCircle className="size-4 text-red-500 shrink-0" />
+                  <CheckCircle className="size-4 shrink-0 text-blue-600" />
                 )}
+
                 {isConnecting && (
-                  <div className="size-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin shrink-0" />
+                  <div className="size-4 shrink-0 animate-spin rounded-full border-2 border-neutral-900 border-t-transparent" />
                 )}
+
                 {!isConnected && !isConnecting && (
-                  <ExternalLink className="size-3.5 text-slate-400 shrink-0" />
+                  <ExternalLink className="size-3.5 shrink-0 text-neutral-400" />
                 )}
+
               </button>
             );
           })}
+
         </div>
       </div>
     </div>
