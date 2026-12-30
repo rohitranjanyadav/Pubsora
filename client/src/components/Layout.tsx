@@ -6,7 +6,7 @@ import Sidebar from "./Sidebar";
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dashboard",
   "/accounts": "Accounts",
-  "/schedule": "Post Scheduler",
+  "/schedule": "Scheduler",
   "/ai-composer": "AI Composer",
 };
 
@@ -23,6 +23,7 @@ const Layout = () => {
   const [headerAction, setHeaderAction] = useState<(() => void) | null>(null);
 
   const isAccountsPage = location.pathname === "/accounts";
+  const isSchedulerPage = location.pathname === "/schedule";
 
   return (
     <div className="flex min-h-screen bg-white">
@@ -73,7 +74,7 @@ const Layout = () => {
               <PlusIcon className="size-4" />
               <span>Connect account</span>
             </button>
-          ) : (
+          ) : isSchedulerPage ? null : (
             <button className="shrink-0 rounded-md bg-neutral-900 px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-neutral-700">
               New post
             </button>
